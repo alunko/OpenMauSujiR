@@ -17,7 +17,6 @@
 #define IDI_ICON1                       105
 #define IDI_ICON2                       106
 #define IDR_TRAYMENU                    107
-#define IDR_DIALOGMENU                  108
 #define IDD_DIALOG_NAVIEDIT             109
 #define IDD_DIALOG_QUANTITY             110
 #define IDD_DIALOG_VERSION              111
@@ -25,6 +24,8 @@
 #define IDD_DIALOG_GENERAL              113
 #define IDD_DIALOG_GESTURETRAIL         114
 #define IDD_DIALOG_TAGETEDITOR          115
+#define IDD_DIALOG_DRAWGESTURE          120
+#define IDD_DIALOG_DIAGNOSIS            121
 #define IDI_FINDER1                     116
 #define IDI_FINDER2                     117
 #define IDI_FINDER                      118
@@ -128,7 +129,6 @@
 #define IDC_BUTTON_TOX2                 1103
 #define IDC_BUTTON_CLEAR                1104
 #define IDC_CHECK_HOOKTYPE              1105
-#define IDC_CHECK_WHEELREDIRECT         1106
 #define IDC_BUTTON_CHOOSEFONT           1107
 #define IDC_SCROLLBAR_CLICKWAIT         1108
 #define IDC_EDIT_CLICKWAIT              1109
@@ -193,7 +193,6 @@
 #define IDC_CHECK_FREESCROLL            1168
 #define IDC_EDIT_TARGETCOMMENT          1169
 #define IDC_EDIT_OPENMAUSUJI_VERSION    1170
-#define IDC_EDIT_MAUSUJI_VERSION        1171
 #define IDC_BUTTON_TARGETADD            1172
 #define IDC_BUTTON_ACTIONADD            1173
 #define IDC_BUTTON_COMMANDADD           1174
@@ -215,9 +214,33 @@
 #define IDC_CHECKBOX_WHEELACTIVE        1190
 #define IDC_CHECKBOX_KURUKURU           1191
 #define IDC_CHECKBOX_DEFAULTHOOKTYPE    1194
-#define IDC_CHECKBOX_DEFAULTWHEELREDIRECT   1195
 #define IDC_CHECKBOX_FREESCROLLMODE     1196
 #define IDC_CHECKBOX_GESTURETRAIL       1197
+#define IDC_CHECKBOX_IGNORESCROLL       1235
+#define IDC_CHECKBOX_CLASSICMENU        1259
+#define IDC_CHECKBOX_AUTOSTART          1236
+#define IDC_CHECKBOX_RUNELEVATED        1237
+#define IDC_CHECKBOX_ADMINAUTOSTART     1241
+#define IDC_CHECK_ALT                   1238
+#define IDC_CHECK_WIN                   1239
+#define IDC_BUTTON_HOLD                 1240
+#define IDC_BUTTON_DRAWGESTURE          1242
+#define IDC_STATIC_DRAWPAD              1243
+#define IDC_EDIT_DRAWRESULT             1244
+#define IDC_BUTTON_DIAGNOSIS            1245
+#define IDC_EDIT_DIAGWINDOW             1246
+#define IDC_EDIT_DIAGLOG                1247
+#define IDC_BUTTON_DIAGCLEAR            1248
+#define IDC_STATIC_RATIO                1249
+#define IDC_COMBO_RATIO                 1250
+#define IDC_STATIC_RATIOX               1251
+#define IDC_EDIT_RATIOX                 1252
+#define IDC_STATIC_RATIOY               1253
+#define IDC_EDIT_RATIOY                 1254
+#define IDC_STATIC_RATIOW               1255
+#define IDC_EDIT_RATIOW                 1256
+#define IDC_STATIC_RATIOH               1257
+#define IDC_EDIT_RATIOH                 1258
 #define IDC_SLIDER_GESTURETRAILWIDTH    1198
 #define IDC_EDIT_GESTURETRAILWIDTH      1199
 #define IDC_STATIC_GESTURETRAILCOLOR    1200
@@ -258,9 +281,6 @@
 
 #define IDM_SHOWDIALOG                  40001
 #define IDM_ENDMAUSUJI                  40003
-#define IDM_DEFAULTHOOKTYPE             40004
-#define IDM_CURSORCHANGE                40005
-#define IDM_SHOWTASKTRAY                40006
 #define IDM_SHOWMAUSUJINAVI             40008
 #define IDM_HIDEMAUSUJINAVI             40009
 #define IDM_TIPMAUSUJINAVI              40010
@@ -268,31 +288,18 @@
 #define IDM_MOUSEHOOK                   40012
 #define IDM_VERSIONINFO                 40013
 #define IDM_WHEELREDIRECT               40019
-#define IDM_DEFAULTWHEELREDIRECT        40020
-#define IDM_WHEELACTIVE                 40023
-#define IDM_TIMEOUTTYPE                 40024
-#define IDM_DM9x                        40025
-#define IDM_NAVIEDIT                    40026
-#define IDM_QUANTITY                    40027
-#define IDM_GESTUREDIRECTION_8          40032
-#define IDM_GESTUREDIRECTION_4          40034
-#define IDM_GESTUREDIRECTION_84         40037
-#define IDM_GESTUREDIRECTION_44         40038
-#define IDM_HIGH_PRIORITY               40040
-#define IDM_FREESCROLLMODE              40041
-#define IDM_KURUKURU                    40042
-#define IDM_TARGET_LISTVIEW             40043
-#define IDM_TARGET_TREEVIEW             40044
 #define IDM_IMPORTSETTING               40045
 #define IDM_EXPORTSETTING               40046
+#define IDM_RESTARTELEVATED             40047
+#define IDM_DIAGNOSIS                   40048
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        120
-#define _APS_NEXT_COMMAND_VALUE         40047
-#define _APS_NEXT_CONTROL_VALUE         1235
+#define _APS_NEXT_RESOURCE_VALUE        122
+#define _APS_NEXT_COMMAND_VALUE         40049
+#define _APS_NEXT_CONTROL_VALUE         1260
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

@@ -1,0 +1,34 @@
+# ビルドで作られるもの
+x64/
+Win32/
+Debug/
+Release/
+*.user
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.res
+*.aps
+*.pch
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+*.zip
+__pycache__/
+.vs/
+# 配布物、利用者の設定、外部の道具、手元の控え
+/dist/
+/tools/
+/backup/
+# 手元だけの設定、控え、覚え書き
+*.local.json
+*.local.md
+*.bak
+config-backup.xml
+# macOS、Windows が作るもの
+.DS_Store
+Thumbs.db

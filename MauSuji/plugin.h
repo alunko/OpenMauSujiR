@@ -1,4 +1,4 @@
-
+ï»¿
 #ifndef PLUGIN_H
 #define PLUGIN_H
 
@@ -23,7 +23,7 @@ typedef struct tagCOMMANDARGV {
 }COMMANDARGV;
 
 typedef struct tagCONFIGPARAM {
-	BOOL bInitialized;	//TRUE:‰Šú‰»Ï‚İ@FALSE:‰Šú‰»‚³‚ê‚Ä‚¢‚È‚¢
+	BOOL bInitialized;	//TRUE:åˆæœŸåŒ–æ¸ˆã¿ã€€FALSE:åˆæœŸåŒ–ã•ã‚Œã¦ã„ãªã„
 	COMMANDARGV argv;
 }CONFIGPARAM;
 
