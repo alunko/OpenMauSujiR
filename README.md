@@ -11,7 +11,7 @@ Windows 11 用のマウスジェスチャーソフトです。
 Windows 11(64bit)で動きます。
 
 管理者権限で動いているアプリ(タスクマネージャーなど)にも対応しました。
-そのため、最初の設定では、起動するたびにWindowsの確認画面(UAC)が出ます。出さない設定もあります([help.html](help.html) の「管理者として使う」)。
+そのため、最初の設定では、起動するたびにWindowsの確認画面(UAC)が出ます。出さない設定もあります(ヘルプの[「管理者として使う」](https://alunko.github.io/OpenMauSujiR/help.html#admin))。
 
 ## 使い方
 
@@ -20,7 +20,7 @@ Windows 11(64bit)で動きます。
 | インストーラー版 | `setup.exe` を実行する |
 | ポータブル版 | zipを、書き込みのできるフォルダに展開し、`OpenMauSujiR.exe` を起動する |
 
-- 操作と設定の説明: [help.html](help.html)
+- 操作と設定の説明: [ヘルプ](https://alunko.github.io/OpenMauSujiR/help.html)(付属の `help.html` と同じ内容)
 - 更新、アンインストール、更新履歴: [OpenMauSuji.txt](OpenMauSuji.txt)
 
 元の OpenMauSuji と同時には起動できません。
