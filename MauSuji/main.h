@@ -1,17 +1,18 @@
-
+﻿
 #ifdef _WIN64
-#define OPENMAUSUJI_VERSION		TEXT("OpenMauSuji ver. 1.33\r\nx64")
+#define OPENMAUSUJI_VERSION		TEXT("OpenMauSujiR ver. 1.34\r\nx64")
 #else
-#define OPENMAUSUJI_VERSION		TEXT("OpenMauSuji ver. 1.33\r\nx86")
+#define OPENMAUSUJI_VERSION		TEXT("OpenMauSujiR ver. 1.34\r\nx86")
 #endif	//_WIN64
-#define MAUSUJI_VERSION		TEXT("�}�E��  ver. 1.41 beta 3\r\nby �s��")
 #define INI_VERSION			11
 
 #define MAX_TARGET_DATA		500
 #define MAX_ACTION_DATA		3000
 #define MAX_ACTION_REPEAT	30
+#define REPLAY_MSG			(WM_APP + 118)	//クリックの送り直しが残っている間に、次のボタン操作が届いた
+#define MAX_COMMAND_JOB		32	//実行待ちにできるアクションの数
 #define MAX_GESTURE_LEVEL	10
-#define MAX_ACTION_CASE		21
+#define MAX_ACTION_CASE		22
 #define MAX_TARGET_THRU		10
 #define MAX_ZORDER			13
 
@@ -25,19 +26,25 @@
 #define ID_TIMEOUTTIMER		104
 #define ID_DBLCLKTIMER		105
 #define ID_KURUKURUTIMER	106
+#define ID_MODIFIERTIMER	107
 #define ID_HOOKCHECKTIMER	109
+#define ID_REPLAYTIMER		110
+#define ID_TRAYTIMER		111
 
 #define MYMSG_TRAY			(WM_APP + 50)
 #define MAUHOOK_MSG			(WM_APP + 100)
 #define NAVIMINIMIZE_MSG	(WM_APP + 108)
 #define WM_COMBO_REFRESH	(WM_APP + 109)	//CommandDialogProc
-#define WHEELREDIRECT_MSG	(WM_APP + 107)
 #define WM_KEYBOARD_MSG		(WM_APP + 110)	//CommandDialogProc
 #define FREESCROLL_MSG		(WM_APP + 111)
 #define KURUKURUHOOK_MSG	(WM_APP + 112)
 #define FREESCROLLSEARCH_MSG	(WM_APP + 113)
 #define FREESCROLLINIT_MSG	(WM_APP + 114)
-#define GETTARGETFLAG_MSG	(WM_APP + 115)
+#define SETFOCUS_MSG		(WM_APP + 116)
+#define STARTSCROLL_MSG		(WM_APP + 117)	//「その場でスクロール」の開始
+
+#define DIAGNOSIS_MSG		(WM_APP + 119)	//ジェスチャー診断の記録が増えた
+#define DRAWGESTURE_MSG		(WM_APP + 120)	//「描いて入力」の枠の中の操作が変わった
 
 #define WM_XBUTTON1DOWN		(WM_APP + 121)
 #define WM_XBUTTON1UP		(WM_APP + 122)	//
@@ -49,11 +56,16 @@
 #define WM_MOUSEWHEEL_DOWN	(WM_APP + 128)
 #define WM_MOUSEWHEEL_LEFT	(WM_APP + 129)
 #define WM_MOUSEWHEEL_RIGHT	(WM_APP + 130)
+#define SENDDRAG_MSG		(WM_APP + 132)	//旧メニューのために止めた押下を、ふつうの右ドラッグとして送る
+#define WM_GESTUREHOLD		(WM_APP + 131)	//MAUHOOK_MSGのwParam。タイムアウトまで動かさなかった
 
 #define HOTKEYF_WIN			0x10
+#define VK_MASKKEY			0xE8	//どの機能にも割り当てられていないキー
 
 #define MODIFIER_CONTROL	0x02
 #define MODIFIER_SHIFT		0x04
+#define MODIFIER_ALT		0x08
+#define MODIFIER_WIN		0x10
 #define MODIFIER_DISABLE	0x80
 
 #define BUTTON_L			1
@@ -69,6 +81,7 @@
 #define MOVE_UPRIGHT		16
 #define MOVE_DOWNLEFT		17
 #define MOVE_DOWNRIGHT		18
+#define MOVE_HOLD			19	//ボタンを押したまま動かさない
 #define WHEEL_UP			21
 #define WHEEL_DOWN			22
 #define WHEEL_LEFT			23

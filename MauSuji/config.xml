@@ -21,10 +21,11 @@
         <Command Case="10" CommandTarget="0" Wait="0" Key="521"></Command>
       </Action>
     </Target>
-    <Target Number="2" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="iexplore.exe"></Target>
-    <Target Number="3" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="firefox.exe"></Target>
-    <Target Number="4" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="chrome.exe"></Target>
-    <Target Number="5" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="opera.exe"></Target>
+    <Target Number="2" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="msedge.exe"></Target>
+    <Target Number="3" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="chrome.exe"></Target>
+    <Target Number="4" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="firefox.exe"></Target>
+    <Target Number="5" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="brave.exe"></Target>
+    <Target Number="6" Succession="1" HookType="1" WheelRedirect="0" FreeScroll="0" FileName="vivaldi.exe"></Target>
     <Target ClassName="Default"></Target>
   </Targets>
 </Config>

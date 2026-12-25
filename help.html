@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>OpenMauSujiR ヘルプ</title>
+<style>
+:root{--bg:#fff;--side:#f5f6f8;--text:#1c1f23;--sub:#5b626c;--line:#d9dde3;--accent:#0b62b8;--sel:#dbe9f8;--head:#eef1f5;--note:#eef5fc;--warn:#fdf3e1;--warnline:#c98200;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1f22;--side:#25282c;--text:#e7e9ec;--sub:#a5acb6;--line:#3b4047;--accent:#6db4f5;--sel:#24425f;--head:#2b2f34;--note:#22303f;--warn:#392f1c;--warnline:#e0a63d}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.75 "Yu Gothic UI","Meiryo",sans-serif;color:var(--text);background:var(--bg);display:grid;grid-template-columns:290px 1fr}
+nav{background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:16px 8px 32px}
+nav h1{font-size:16px;margin:0 10px 12px}
+nav ul{list-style:none;margin:0;padding:0}
+nav ul ul{padding-left:16px}
+nav li[aria-expanded=false]>ul{display:none}
+.row{display:flex;align-items:center;border-radius:4px;cursor:pointer;min-height:30px;padding-right:8px;line-height:1.4}
+.row:hover{background:var(--head)}
+.row i{flex:0 0 24px;text-align:center;font-style:normal;color:var(--sub);font-size:11px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+li[aria-expanded] >.row i::before{content:"▶"}
+li[aria-expanded=true]>.row i::before{content:"▼"}
+li[aria-selected=true]>.row{background:var(--sel);font-weight:600}
+li:focus{outline:none}
+li:focus-visible>.row{outline:2px solid var(--accent);outline-offset:-2px}
+main{overflow:auto;padding:28px 40px 60px}
+section{max-width:860px;margin-bottom:48px}
+.js section{display:none}
+.js section.on{display:block}
+.crumb{color:var(--sub);font-size:13px;margin:0}
+h2{font-size:25px;line-height:1.4;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:24px}
+li{margin:3px 0}
+nav li{margin:1px 0}
+.wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--head);white-space:nowrap}
+tbody th{font-weight:600;min-width:9em}
+.n{white-space:nowrap}
+a{color:var(--accent)}
+.ui{background:var(--head);border:1px solid var(--line);border-radius:3px;padding:0 5px}
+code{font-family:Consolas,monospace;background:var(--head);padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
+.note,.warn{border-left:4px solid var(--accent);background:var(--note);padding:8px 14px;margin:14px 0}
+.warn{border-color:var(--warnline);background:var(--warn)}
+.children{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.children a{display:block;border:1px solid var(--line);border-radius:6px;padding:9px 13px;text-decoration:none;height:100%}
+.children a:hover{background:var(--head)}
+svg{display:block;max-width:100%;height:auto;margin:14px 0}
+svg text{fill:var(--text);font:13px "Yu Gothic UI","Meiryo",sans-serif}
+svg .s{fill:var(--sub);font-size:12px}
+svg .b{fill:var(--side);stroke:var(--line);stroke-width:1.5}
+svg .a{fill:var(--sel);stroke:var(--accent);stroke-width:1.5}
+svg .l{fill:none;stroke:var(--accent);stroke-width:2.5}
+svg .g{fill:none;stroke:var(--sub);stroke-width:1.5}
+svg .d{fill:var(--accent)}
+@media (max-width:760px){html,body{height:auto}body{display:block}nav{border-right:0;border-bottom:1px solid var(--line);max-height:45vh}main{padding:20px 18px 40px}}
+@media print{body{display:block}nav{display:none}.js section{display:block}main{overflow:visible;padding:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="d" d="M0 0 10 5 0 10z"/></marker>
+</defs></svg>
+<nav aria-label="目次"><h1>OpenMauSujiR ヘルプ</h1><div id="toc"></div></nav>
+<main id="main" tabindex="-1">
+
+<section id="intro" data-title="はじめに">
+<p>マウスのボタンを押したまま動かす「ジェスチャー」で、パソコンを操作するアプリです。</p>
+<svg viewBox="0 0 640 130" width="640" role="img" aria-label="右ボタンを押したまま左へ動かして離すと、前のページに戻る">
+<rect class="b" x="5" y="15" width="180" height="80" rx="8"/><text x="95" y="50" text-anchor="middle">右ボタンを</text><text x="95" y="72" text-anchor="middle">押したまま</text>
+<path class="l" d="M192 55h38" marker-end="url(#ar)"/>
+<rect class="a" x="238" y="15" width="180" height="80" rx="8"/><path class="l" d="M385 45H275" marker-end="url(#ar)"/><text x="328" y="78" text-anchor="middle">左へ動かして離す</text>
+<path class="l" d="M425 55h38" marker-end="url(#ar)"/>
+<rect class="b" x="471" y="15" width="164" height="80" rx="8"/><text x="553" y="60" text-anchor="middle">前のページに戻る</text>
+<text class="s" x="320" y="120" text-anchor="middle">例: 対応しているブラウザーで使う場合</text></svg>
+</section>
+
+<section id="about" data-parent="intro" data-title="どんなアプリか">
+<ul>
+<li>「マウ筋」の流れをくむ OpenMauSuji を、Windows 11 で使えるようにした派生版です。</li>
+<li>アプリごとに、別の操作を割り当てられます。</li>
+<li>何も割り当てていない操作は、ふつうのマウス操作のままです。</li>
+</ul>
+<h3>向いている使い方</h3>
+<div class="wrap"><table><thead><tr><th>場面</th><th>割り当ての例</th></tr></thead><tbody>
+<tr><th>ブラウザー</th><td>戻る、進む、更新、タブの切り替え</td></tr>
+<tr><th>ウィンドウの整理</th><td>最小化、最大化、閉じる、決まった位置へ移動</td></tr>
+<tr><th>よく使うもの</th><td>アプリの起動、ショートカットキー、決まった文のコピー</td></tr>
+<tr><th>スクロール</th><td>マウスの動きだけでスクロール</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="env" data-parent="intro" data-title="対応環境と保存場所">
+<div class="wrap"><table><tbody>
+<tr><th>対応OS</th><td>Windows 11(64bit)</td></tr>
+<tr><th>操作できるアプリ</th><td>64bitと32bitの両方。管理者で動くアプリは<a href="#admin">管理者として使う</a>を参照</td></tr>
+</tbody></table></div>
+<div class="wrap"><table><thead><tr><th>種類</th><th>設定ファイルの場所</th></tr></thead><tbody>
+<tr><th>インストーラー版</th><td><code>%APPDATA%\OpenMauSujiR\config.xml</code></td></tr>
+<tr><th>ポータブル版(zip)</th><td><code>OpenMauSujiR.exe</code> と同じフォルダの <code>config.xml</code></td></tr>
+</tbody></table></div>
+<p class="note">元の OpenMauSuji とは、同時に起動できません。</p>
+</section>
+
+<section id="words" data-parent="intro" data-title="用語と設定のしくみ">
+<p>設定は、3つの段階でできています。</p>
+<svg viewBox="0 0 640 150" width="640" role="img" aria-label="ターゲットの中にアクション、アクションの中にコマンドがある">
+<rect class="b" x="5" y="10" width="190" height="90" rx="8"/><text x="100" y="38" text-anchor="middle" font-weight="600">ターゲット</text><text class="s" x="100" y="62" text-anchor="middle">どこで</text><text x="100" y="86" text-anchor="middle">chrome.exe</text>
+<path class="l" d="M200 55h20" marker-end="url(#ar)"/>
+<rect class="b" x="226" y="10" width="190" height="90" rx="8"/><text x="321" y="38" text-anchor="middle" font-weight="600">アクション</text><text class="s" x="321" y="62" text-anchor="middle">何をしたら</text><text x="321" y="86" text-anchor="middle">右ボタン + ←</text>
+<path class="l" d="M421 55h20" marker-end="url(#ar)"/>
+<rect class="a" x="447" y="10" width="188" height="90" rx="8"/><text x="541" y="38" text-anchor="middle" font-weight="600">コマンド</text><text class="s" x="541" y="62" text-anchor="middle">何が起きるか</text><text x="541" y="86" text-anchor="middle">Alt + ← を送る</text>
+<text class="s" x="320" y="132" text-anchor="middle">1つのターゲットに複数のアクション、1つのアクションに複数のコマンドを登録できます</text></svg>
+<div class="wrap"><table><thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
+<tr><th>ターゲット</th><td>操作の対象になるアプリや場所</td></tr>
+<tr><th>Default</th><td>どのターゲットにも当てはまらないときに使う設定</td></tr>
+<tr><th>継承</th><td>自分にないアクションを、別のターゲットから借りること</td></tr>
+<tr><th>マウ筋ナビ</th><td>入力中のジェスチャーを表示する小さな窓</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="quick" data-title="クイックスタート"><p>起動してから、自分のジェスチャーを作るまでの手順です。</p></section>
+
+<section id="q-start" data-parent="quick" data-title="1. 起動して試す">
+<ol>
+<li><code>OpenMauSujiR.exe</code> を起動します。</li>
+<li>UACの確認が出たら「はい」を選びます。「いいえ」でも、通常の権限で使えます。</li>
+<li>通知領域(時計の近く)に、アイコンが出ます。</li>
+<li>Microsoft Edge、Chrome、Firefox、Brave、Vivaldi のどれかで、次の操作を試します。</li>
+</ol>
+<h3>最初から使えるジェスチャー</h3>
+<p>すべて、右ボタンを押したまま行います。</p>
+<div class="wrap"><table><thead><tr><th>動き</th><th>結果</th></tr></thead><tbody>
+<tr><td>←</td><td>戻る</td></tr><tr><td>→</td><td>進む</td></tr><tr><td>↑ ↓</td><td>更新</td></tr><tr><td>↓ →</td><td>タブを閉じる</td></tr>
+<tr><td>ホイールを上に回す</td><td>前のタブ</td></tr><tr><td>ホイールを下に回す</td><td>次のタブ</td></tr></tbody></table></div>
+<p class="note">ほかのブラウザーは、次の<a href="#q-add">2. 使うアプリを追加する</a>で追加します。</p>
+</section>
+
+<section id="q-add" data-parent="quick" data-title="2. 使うアプリを追加する">
+<p>例: Opera でも、同じジェスチャーを使えるようにします。</p>
+<ol>
+<li>通知領域のアイコンをクリックして、設定画面を開きます。</li>
+<li><span class="ui">マウスジェスチャー</span>の左側(Target)で<span class="ui">追加</span>を押します。</li>
+<li><span class="ui">ファイル名</span>に <code>opera.exe</code> と入力します。</li>
+<li><span class="ui">継承</span>で<span class="ui">ウェブブラウザ共通</span>を選びます。</li>
+<li><span class="ui">OK</span>を2回押します。</li>
+</ol>
+<p class="note">ファイル名がわからないときは、照準のアイコンを、対象のウィンドウまでドラッグします。</p>
+</section>
+
+<section id="q-new" data-parent="quick" data-title="3. ジェスチャーを作る">
+<p>例: どのアプリでも、右ボタン + ↓ で最小化します。</p>
+<ol>
+<li>左側(Target)で<span class="ui">Default</span>を選びます。</li>
+<li>右側(Action)で<span class="ui">追加</span>を押します。</li>
+<li><span class="ui">R ボタン</span>を選び、<span class="ui">↓</span>を押します。<a href="#d-draw">実際に動かして入力する</a>こともできます。</li>
+<li><span class="ui">実行コマンド</span>の<span class="ui">追加</span>を押します。</li>
+<li><span class="ui">コマンド</span>で<span class="ui">ウィンドウ表示方法変更</span>、<span class="ui">表示方法</span>で<span class="ui">最小化</span>を選びます。</li>
+<li><span class="ui">OK</span>で、すべての画面を閉じます。</li>
+</ol>
+<p class="note">コメントを書いておくと、操作中にマウ筋ナビに表示されます。</p>
+</section>
+
+<section id="basic" data-title="基本機能"></section>
+
+<section id="gestures" data-parent="basic" data-title="使える操作の種類">
+<div class="wrap"><table><thead><tr><th>種類</th><th>操作</th><th>登録のしかた(アクション設定)</th></tr></thead><tbody>
+<tr><th>方向</th><td>ボタンを押したまま動かして離す</td><td>開始ボタン → 矢印(最大10回)</td></tr>
+<tr><th>ボタンの組み合わせ</th><td>ボタンを押したまま、別のボタンを押す</td><td>開始ボタン →「〜 L」など</td></tr>
+<tr><th>ボタン + ホイール</th><td>ボタンを押したまま、ホイールを回す</td><td>開始ボタン →「〜」の付いたホイールのボタン</td></tr>
+<tr><th>ホールド</th><td>ボタンを押したまま、動かさずに待つ</td><td>開始ボタン →「ホールド」</td></tr>
+<tr><th>ダブルクリック</th><td>同じボタンを2回押す</td><td>開始ボタン → 同じボタンの「〜」</td></tr>
+<tr><th>ボタンだけ</th><td>ボタンを押す</td><td>開始ボタンだけを選ぶ</td></tr>
+<tr><th>ホイールだけ</th><td>ホイールを回す</td><td>「Wheel」の4つから選ぶ</td></tr>
+<tr><th>コーナーマウス</th><td>カーソルを画面の端に置いて待つ</td><td>「コーナーマウス」の16か所から選ぶ</td></tr>
+</tbody></table></div>
+<p>L は左、M は中央(ホイール)、R は右、X1 と X2 は側面のボタンです。</p>
+<p class="warn">L ボタンだけを Default に登録すると、ふだんのクリックができなくなることがあります。側面のボタンを使うと安全です。</p>
+<h3>コーナーマウスの16か所</h3>
+<svg viewBox="0 0 440 230" width="440" role="img" aria-label="四隅と、各辺を3つに分けた場所">
+<rect class="b" x="60" y="30" width="320" height="160"/>
+<g class="a"><rect x="60" y="30" width="34" height="34"/><rect x="346" y="30" width="34" height="34"/><rect x="60" y="156" width="34" height="34"/><rect x="346" y="156" width="34" height="34"/></g>
+<path class="l" d="M98 30h78M182 30h76M264 30h78M98 190h78M182 190h76M264 190h78M60 68v24M60 98v24M60 128v24M380 68v24M380 98v24M380 128v24"/>
+<text x="220" y="104" text-anchor="middle">四隅 4か所</text><text x="220" y="126" text-anchor="middle">上下左右の辺 各3か所</text><text class="s" x="220" y="216" text-anchor="middle">モニターが複数あるときは、全体を1つの画面とみなした外側の端</text></svg>
+</section>
+
+<section id="modifier" data-parent="basic" data-title="修飾キーとの組み合わせ">
+<p>同じ動きでも、キーを押しながら行うと、別のアクションにできます。</p>
+<div class="wrap"><table><thead><tr><th>アクション設定</th><th>動作</th></tr></thead><tbody>
+<tr><th>修飾キー: オフ</th><td>Control などを押していても、いなくても実行</td></tr>
+<tr><th>修飾キー: オン、キーを選ぶ</th><td>選んだキーを押しているときだけ実行</td></tr>
+<tr><th>修飾キー: オン、キーを選ばない</th><td>何も押していないときだけ実行</td></tr></tbody></table></div>
+<p>使えるキーは Control、Shift、Alt、Windows です。</p>
+</section>
+
+<section id="match" data-parent="basic" data-title="どの設定が使われるか">
+<svg viewBox="0 0 640 235" width="640" role="img" aria-label="ターゲットを上から探し、なければ継承先、Defaultの順に使う">
+<rect class="b" x="5" y="10" width="270" height="56" rx="8"/><text x="140" y="34" text-anchor="middle">一覧の上から順に</text><text x="140" y="54" text-anchor="middle">当てはまるターゲットを探す</text>
+<path class="l" d="M140 68v28" marker-end="url(#ar)"/><text class="s" x="150" y="88">見つかった</text>
+<rect class="b" x="5" y="102" width="270" height="44" rx="8"/><text x="140" y="129" text-anchor="middle">そのターゲットのアクション</text>
+<path class="l" d="M140 148v28" marker-end="url(#ar)"/><text class="s" x="150" y="168">登録がない</text>
+<rect class="b" x="5" y="182" width="270" height="44" rx="8"/><text x="140" y="209" text-anchor="middle">「継承」で選んだ相手のアクション</text>
+<path class="l" d="M278 38h82" marker-end="url(#ar)"/><text class="s" x="284" y="28">見つからない</text>
+<rect class="a" x="368" y="10" width="262" height="56" rx="8"/><text x="499" y="43" text-anchor="middle">Default のアクション</text></svg>
+<ul>
+<li>細かい条件のターゲットほど、上に置きます(<span class="ui">↑</span><span class="ui">↓</span>で並べ替え)。</li>
+<li>継承したアクションを一部だけ無効にするには、同じ動きを、コマンドなしで登録します。</li>
+<li>ジェスチャーを始めた場所のアプリが対象です。コーナーマウスだけは、使用中のウィンドウが対象です。</li>
+</ul>
+</section>
+
+<section id="cancel" data-parent="basic" data-title="取り消しとタイムアウト">
+<svg viewBox="0 0 640 125" width="640" role="img" aria-label="押してからタイムアウトまでに動かすとジェスチャー、動かさないと通常の操作になる">
+<path class="g" d="M40 50h560"/><circle class="d" cx="40" cy="50" r="6"/><circle class="d" cx="330" cy="50" r="6"/>
+<text x="40" y="28" text-anchor="middle">押す</text><text x="330" y="28" text-anchor="middle">タイムアウト(初期値0.5秒)</text>
+<text x="185" y="80" text-anchor="middle">この間に動かすとジェスチャー</text><text x="475" y="80" text-anchor="middle">ふつうの長押しやドラッグ</text><text class="s" x="475" y="102" text-anchor="middle">「ホールド」の登録があれば、それを実行</text></svg>
+<ul>
+<li>間違えたときは、登録していない方向へ動かしてから離します。何も実行されません。</li>
+<li>途中で止まったら取り消したいときは、<a href="#g-basic">ジェスチャー中でもタイムアウト</a>をオンにします。</li>
+</ul>
+</section>
+
+<section id="tray" data-parent="basic" data-title="通知領域のアイコンとメニュー">
+<div class="wrap"><table><thead><tr><th>アイコンの操作</th><th>動作</th></tr></thead><tbody>
+<tr><td>左クリック</td><td>設定画面を開く</td></tr><tr><td>右クリック</td><td>メニューを開く</td></tr><tr><td>中央クリック</td><td>マウスの監視のオンとオフを切り替える</td></tr></tbody></table></div>
+<div class="wrap"><table><thead><tr><th>メニュー</th><th>動作</th></tr></thead><tbody>
+<tr><th>設定をインポート</th><td>設定ファイル(xml、ini)を読み込む。今の設定は置き換わる</td></tr>
+<tr><th>設定をエクスポート</th><td>今の設定を、ini形式で書き出す</td></tr>
+<tr><th>マウ筋ナビ</th><td>表示しない、固定表示、ツールチップ表示の切り替え</td></tr>
+<tr><th>設定</th><td>設定画面を開く</td></tr>
+<tr><th>マウスを監視する</th><td>オフにすると、すべての機能が止まる</td></tr>
+<tr><th>スクロールを監視する</th><td><a href="#g-scroll">スクロールの設定</a>と同じ</td></tr>
+<tr><th>ジェスチャー診断</th><td><a href="#d-diag">動かない理由を調べる画面</a>を開く</td></tr>
+<tr><th>ヘルプ起動</th><td>このヘルプを開く</td></tr>
+<tr><th>バージョン情報</th><td>使っている版を表示する</td></tr>
+<tr><th>管理者として再起動</th><td>権限を切り替えて起動し直す。管理者で動いているときは「通常の権限で再起動」に変わる</td></tr>
+<tr><th>終了</th><td>設定を保存して終了する</td></tr></tbody></table></div>
+<p class="note">アイコンを消しているときは、<code>OpenMauSujiR.exe</code> をもう一度起動すると、設定画面が開きます。</p>
+</section>
+
+<section id="settings" data-title="設定画面">
+<ul><li><span class="ui">OK</span>で決定、<span class="ui">キャンセル</span>で開く前の設定に戻ります。</li><li>設定は、アプリを終了したときに設定ファイルへ保存されます。</li><li>配色は、Windowsのダークモードとライトモードに合わせて変わります。</li></ul>
+</section>
+
+<section id="s-gesture" data-parent="settings" data-title="マウスジェスチャー">
+<p>左の一覧(Target)で場所を選び、右の一覧(Action)で操作を登録します。</p>
+<div class="wrap"><table><thead><tr><th>操作</th><th>動作</th></tr></thead><tbody>
+<tr><td><span class="ui">↑</span> <span class="ui">↓</span></td><td>ターゲットを調べる順番を変える</td></tr>
+<tr><td><span class="ui">追加</span> <span class="ui">編集</span> <span class="ui">削除</span></td><td>選んだものを変更する</td></tr>
+<tr><td>一覧を右クリック</td><td>同じ操作のほか、ターゲットのコピーを作れる</td></tr>
+<tr><td>ターゲットにカーソルを合わせる</td><td>設定の内容を表示する</td></tr>
+<tr><td><span class="ui">ジェスチャー診断</span></td><td><a href="#d-diag">動かない理由を調べる画面</a>を開く</td></tr></tbody></table></div>
+</section>
+
+<section id="d-target" data-parent="s-gesture" data-title="ターゲット設定">
+<p>入力した条件が、すべて一致したときに使われます。空欄は条件になりません。</p>
+<div class="wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><th>ファイル名</th><td>アプリの実行ファイル。例: <code>msedge.exe</code></td></tr>
+<tr><th>タイトル</th><td>ウィンドウのタイトルに含まれる文字。一部だけでよい</td></tr>
+<tr><th>クラス名、ID</th><td>ウィンドウの部品を細かく指定するときに使う。ふだんは空欄</td></tr>
+<tr><th>その他の領域</th><td>デスクトップ、タイトルバー、スクロールバー、閉じるボタンなどを選ぶ</td></tr>
+<tr><th>ウィンドウから取得</th><td>チェックした項目を自動で入力する。<span class="ui">取得</span>を押して対象をクリックするか、照準のアイコンをドラッグする</td></tr>
+<tr><th>継承</th><td>自分にないアクションを借りる相手。<span class="ui">継承しない</span>も選べる</td></tr>
+<tr><th>ジェスチャー成立時に元マウスメッセージをアプリへ送信しない</th><td>このターゲットだけの設定。意味は<a href="#g-default">Default の設定</a>と同じ</td></tr>
+<tr><th>フリースクロール</th><td>このターゲットだけの設定。意味は<a href="#g-scroll">スクロール</a>と同じ</td></tr>
+<tr><th>コメント</th><td>一覧で見分けるためのメモ</td></tr></tbody></table></div>
+</section>
+
+<section id="d-action" data-parent="s-gesture" data-title="アクション設定">
+<div class="wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><th>対象ターゲット</th><td>登録先。変えると、別のターゲットへ移せる</td></tr>
+<tr><th>アクション</th><td>選んだ操作の表示。<span class="ui">クリア</span>で方向を消す</td></tr>
+<tr><th>描いて入力</th><td>マウスを実際に動かして入力する。<a href="#d-draw">描いて入力</a>を参照</td></tr>
+<tr><th>L、M、R、X1、X2 ボタン</th><td>最初に押すボタン</td></tr>
+<tr><th>矢印</th><td>動かす方向を、順番に押す。斜めは<a href="#g-dir">ジェスチャー方向の設定</a>を先に変える</td></tr>
+<tr><th>〜 L など</th><td>最初のボタンを押したまま行う、次の操作</td></tr>
+<tr><th>コーナーマウス、Wheel</th><td>ボタンを使わない操作</td></tr>
+<tr><th>修飾キー</th><td><a href="#modifier">修飾キーとの組み合わせ</a>を参照</td></tr>
+<tr><th>実行コマンド</th><td>上から順に実行する。<span class="ui">↑</span><span class="ui">↓</span>で並べ替え</td></tr>
+<tr><th>コメント</th><td>マウ筋ナビに表示する名前</td></tr></tbody></table></div>
+<h3>同じ操作の登録</h3>
+<p>同じターゲットに同じ操作がすでにあると、<span class="ui">OK</span>を押したときに知らせます。<span class="ui">はい</span>でそのまま登録、<span class="ui">いいえ</span>でアクション設定に戻ります。</p>
+</section>
+
+<section id="d-draw" data-parent="s-gesture" data-title="描いて入力">
+<p>登録したい操作を枠の中で実際に行うと、アクションに入力されます。</p>
+<ol>
+<li><a href="#d-action">アクション設定</a>で<span class="ui">描いて入力</span>を押します。</li>
+<li>枠の中で操作します。例: 右ボタンを押したまま、下、右の順に動かす。</li>
+<li><span class="ui">アクション</span>の表示を確かめ、<span class="ui">OK</span>を押します。違うときは、もう一度操作するとやり直せます。</li>
+</ol>
+<ul><li>ホイール、ホールド、ダブルクリック、ボタンを押したまま別のボタンを押す操作も入力できます。</li>
+<li>Control などを押しながら操作すると、修飾キーも入力されます。</li>
+<li>コーナーマウスは入力できません。アクション設定で選びます。</li></ul>
+</section>
+
+<section id="d-command" data-parent="s-gesture" data-title="コマンド設定">
+<p>コマンドの種類を選ぶと、必要な項目だけを入力できるようになります。</p>
+<h3>共通の項目</h3>
+<div class="wrap"><table><tbody>
+<tr><th>待ち時間</th><td>実行する前に待つ時間。1000 で1秒</td></tr>
+<tr><th>対象</th><td>操作するウィンドウ。<br>アクティブウィンドウ = 使用中のもの<br>アクション開始ウィンドウ = ジェスチャーを始めた場所のもの</td></tr></tbody></table></div>
+<h3>キー、文字、アプリ</h3>
+<div class="wrap"><table><thead><tr><th>コマンド</th><th>動作</th></tr></thead><tbody>
+<tr><th>キーを送る</th><td>キーを押して離す。キーの欄で実際に押すと入力できる</td></tr>
+<tr><th>キーを押し続ける</th><td>キーを押したままにする。必ず「キーを離す」と組にする</td></tr>
+<tr><th>キーを離す</th><td>押したままのキーを離す</td></tr>
+<tr><th>クリップボードにコピー</th><td>決まった文字列をコピーする</td></tr>
+<tr><th>プログラム実行</th><td>アプリやファイルを開く。コマンドラインオプションの <code>$path</code> は対象アプリのファイル、<code>$dir</code> はそのフォルダに置き換わる</td></tr>
+<tr><th>waveファイル再生</th><td>音を鳴らす。ネットワーク上のファイルは鳴らせない</td></tr></tbody></table></div>
+<h3>ウィンドウ</h3>
+<div class="wrap"><table><thead><tr><th>コマンド</th><th>動作</th></tr></thead><tbody>
+<tr><th>ウィンドウ表示方法変更</th><td>手前や奥に表示、常に手前に表示、最小化、最大化、元のサイズ、閉じる。<br>ウィンドウシェード = タイトルバーだけにたたむ。もう一度で戻る</td></tr>
+<tr><th>ウィンドウサイズ変更</th><td>幅と高さを数値で指定。マイナスの値にすると、その方向は変えない</td></tr>
+<tr><th>ウィンドウ位置変更</th><td>画面の左上からの位置を指定</td></tr>
+<tr><th>画面の割合で配置</th><td>ウィンドウを、画面の「左半分」「右3分の1」などに合わせる。<span class="ui">自分で指定</span>で、左、上、幅、高さをパーセントで決められる。<br>タスクバーを除いた範囲が基準。大きさを変えられないウィンドウは、その範囲の中央に移すだけ</td></tr>
+<tr><th>ウィンドウ半透明化</th><td>透明度を指定。<span class="ui">既に半透明の場合は解除</span>で、実行のたびに切り替え</td></tr></tbody></table></div>
+<h3>カーソルとスクロール</h3>
+<div class="wrap"><table><thead><tr><th>コマンド</th><th>動作</th></tr></thead><tbody>
+<tr><th>マウスカーソル位置変更</th><td>対象ウィンドウの左上を基準に動かす</td></tr>
+<tr><th>開始位置からカーソル移動</th><td>ジェスチャーを始めた位置を基準に動かす。横0、縦0で元の位置に戻る</td></tr>
+<tr><th>終了位置からカーソル移動</th><td>ジェスチャーを終えた位置を基準に動かす</td></tr>
+<tr><th>スクロール</th><td>縦か横に、行単位またはページ単位でスクロールする</td></tr>
+<tr><th>その場でスクロール</th><td>ボタンを押している間、マウスを動かすとスクロールする。カーソルは動かない。<br>Line、Page = 1行、1ページのスクロールに必要な移動量</td></tr></tbody></table></div>
+<h3>実行の流れ</h3>
+<div class="wrap"><table><thead><tr><th>コマンド</th><th>動作</th></tr></thead><tbody>
+<tr><th>ブレークポイント</th><td>ここで止まり、次に同じ操作をしたときに続きを実行する。1つの操作で2つの動作を交互に行える</td></tr>
+<tr><th>アクション終了後に実行</th><td>これより下を、ボタンを離した後に実行する</td></tr>
+<tr><th>設定</th><td>設定画面を開く</td></tr></tbody></table></div>
+<h3>詳しい人向け</h3>
+<div class="wrap"><table><thead><tr><th>コマンド</th><th>動作</th></tr></thead><tbody>
+<tr><th>ボタンを押す</th><td>アプリのボタンやメニューを、番号(ボタンコード)で実行する</td></tr>
+<tr><th>SendMessage、PostMessage</th><td>ウィンドウにメッセージを直接送る</td></tr>
+<tr><th>プラグイン名</th><td><a href="#plugin">プラグイン</a>を入れると、一覧に加わる</td></tr></tbody></table></div>
+</section>
+
+<section id="s-general" data-parent="settings" data-title="全般"><p>アプリ全体の動作を決めます。</p></section>
+
+<section id="g-basic" data-parent="s-general" data-title="基本の設定">
+<div class="wrap"><table><thead><tr><th>設定</th><th>オンのとき</th><th>初期値</th></tr></thead><tbody>
+<tr><th>マウスを監視する</th><td>ジェスチャーなどの機能を使える。オフでは、すべて止まる</td><td class="n">オン</td></tr>
+<tr><th>マウスカーソルを変更</th><td>ジェスチャー中に、カーソルの形を変える。下の2つの欄で好きな画像を選べる</td><td class="n">オン</td></tr>
+<tr><th>タスクトレイにアイコンを表示</th><td>通知領域にアイコンを出す</td><td class="n">オン</td></tr>
+<tr><th>プロセス優先度を高にする</th><td>パソコンが混み合っているとき、このアプリの処理を優先させる。ふだんはオフでよい</td><td class="n">オフ</td></tr>
+<tr><th>ジェスチャー中でもタイムアウト</th><td>動かし始めた後も、「タイムアウト」の時間だけ止まると取り消す</td><td class="n">オフ</td></tr>
+<tr><th>エクスプローラーの右クリックで旧メニューを開く</th><td>ファイルやフォルダ、デスクトップを右クリックすると、「その他のオプションを確認」を選んだときのような、以前の形のメニューが開く。Shiftを押しながら右クリックすると、新しいメニューが開く。タスクバー、右ボタンのドラッグ、長押しには働かない。Windowsの設定は変えないので、このアプリが動いている間だけ有効</td><td class="n">オフ</td></tr></tbody></table></div>
+<p class="note">アプリによっては、カーソルの形は変わりません。ジェスチャーは使えます。</p>
+</section>
+
+<section id="g-dir" data-parent="s-general" data-title="ジェスチャー方向の設定">
+<svg viewBox="0 0 460 150" width="460" role="img" aria-label="4方向と8方向の違い">
+<g transform="translate(100 65)"><path class="l" d="M0-8V-45" marker-end="url(#ar)"/><path class="l" d="M0 8V45" marker-end="url(#ar)"/><path class="l" d="M-8 0H-45" marker-end="url(#ar)"/><path class="l" d="M8 0H45" marker-end="url(#ar)"/><text x="0" y="78" text-anchor="middle">4方向</text></g>
+<g transform="translate(340 65)"><path class="l" d="M0-8V-45" marker-end="url(#ar)"/><path class="l" d="M0 8V45" marker-end="url(#ar)"/><path class="l" d="M-8 0H-45" marker-end="url(#ar)"/><path class="l" d="M8 0H45" marker-end="url(#ar)"/><path class="l" d="M6-6 32-32" marker-end="url(#ar)"/><path class="l" d="M-6-6-32-32" marker-end="url(#ar)"/><path class="l" d="M6 6 32 32" marker-end="url(#ar)"/><path class="l" d="M-6 6-32 32" marker-end="url(#ar)"/><text x="0" y="78" text-anchor="middle">8方向</text></g></svg>
+<div class="wrap"><table><thead><tr><th>設定</th><th>見分ける方向</th><th>特徴</th></tr></thead><tbody>
+<tr><th>4方向(初期値)</th><td>上下左右</td><td>間違いが少ない</td></tr>
+<tr><th>8方向</th><td>上下左右と斜め</td><td>種類を増やせるが、間違いやすい</td></tr>
+<tr><th>初回のみ8方向</th><td>最初だけ斜めも使い、その後は上下左右</td><td>種類と正確さの中間</td></tr>
+<tr><th>縦横と斜めを区別</th><td>最初が縦横なら最後まで縦横、斜めなら最後まで斜め</td><td>斜めだけのジェスチャーを作りやすい</td></tr></tbody></table></div>
+</section>
+
+<section id="g-scroll" data-parent="s-general" data-title="スクロール">
+<div class="wrap"><table><thead><tr><th>設定</th><th>オンのとき</th><th>初期値</th></tr></thead><tbody>
+<tr><th>スクロールのフックを一切しない</th><td>ホイールの操作に関わらない。ホイールを使うジェスチャーと、下のスクロール機能は、すべて止まる。特定のアプリでスクロールがおかしいときに使う</td><td class="n">オフ</td></tr>
+<tr><th>くるくるスクロール</th><td>マウスで円を描くとスクロールする。右回りで下、左回りで上</td><td class="n">オフ</td></tr>
+<tr><th>スクロールを監視する</th><td>下の2つの機能を使えるようにする。オフでも、ホイールを使うジェスチャーは動く</td><td class="n">オフ</td></tr>
+<tr><th>└ ホイール回転でアクティブ</th><td>ホイールを回すと、カーソルの下のウィンドウが使用中になる</td><td class="n">オフ</td></tr>
+<tr><th>└ フリースクロール<br>(Default の設定)</th><td>ホイールを下に1回回すと始まり、マウスを動かした方向へスクロールする。上に回すか、ボタンを押すと終わる</td><td class="n">オフ</td></tr></tbody></table></div>
+<p class="note">使っていないウィンドウをスクロールするには、Windowsの「設定」の「マウス」で、非アクティブウィンドウをスクロールする設定をオンにします。</p>
+</section>
+
+<section id="g-default" data-parent="s-general" data-title="Default の設定">
+<p>ターゲットに登録していないアプリで使う設定です。登録したアプリの分は、<a href="#d-target">ターゲット設定</a>で決めます。</p>
+<h3>ジェスチャー成立時に元マウスメッセージをアプリへ送信しない</h3>
+<p>例: 右ボタン + ← を実行したとき</p>
+<div class="wrap"><table><thead><tr><th>設定</th><th>アプリに届くもの</th><th>結果</th></tr></thead><tbody>
+<tr><th>オン(初期値)</th><td>右ボタンの操作は届かない</td><td>ジェスチャーだけが実行される</td></tr>
+<tr><th>オフ</th><td>右ボタンの操作も届く</td><td>ジェスチャーと一緒に、右クリックメニューなどが出ることがある</td></tr></tbody></table></div>
+<ul><li>オンでもオフでも、ジェスチャーは使えます。</li><li>オンでも、ジェスチャーにならなかったクリックは、アプリに届きます。</li></ul>
+</section>
+
+<section id="g-start" data-parent="s-general" data-title="起動">
+<div class="wrap"><table><thead><tr><th>設定</th><th>オンのとき</th><th>初期値</th></tr></thead><tbody>
+<tr><th>サインイン時に自動で開始</th><td>Windowsにサインインすると、自動で起動する</td><td class="n">オフ</td></tr>
+<tr><th>└ 管理者として開始<br>(UACの確認なし)</th><td>自動で開始するとき、管理者として動く。オンとオフを変えるときだけ、UACの確認が出る</td><td class="n">オフ</td></tr>
+<tr><th>起動時に管理者へ切り替える</th><td>起動するたびに、管理者に切り替える。「管理者として開始」がオフなら、毎回UACの確認が出る</td><td class="n">オン</td></tr></tbody></table></div>
+<p>管理者が必要な理由と注意点は、<a href="#admin">管理者として使う</a>にあります。</p>
+</section>
+
+<section id="s-navi" data-parent="settings" data-title="マウ筋ナビ">
+<p>入力中のジェスチャーと、そのコメントを表示します。</p>
+<div class="wrap"><table><thead><tr><th>設定</th><th>内容</th><th>初期値</th></tr></thead><tbody>
+<tr><th>表示しない</th><td>何も表示しない</td><td></td></tr>
+<tr><th>固定表示</th><td>決まった場所に、いつも表示する</td><td></td></tr>
+<tr><th>ツールチップ表示</th><td>操作中だけ、カーソルの近くに表示する</td><td class="n">選択</td></tr>
+<tr><th>タイトル</th><td>何も入力していないときに表示する文字</td><td class="n">マウ筋R</td></tr>
+<tr><th>フォント、色</th><td>確定文字色、未確定文字色、背景色、枠の色を選べる</td><td></td></tr>
+<tr><th>表示時間</th><td>操作後に消えるまでの時間。0(∞)では消えない</td><td class="n">1000ミリ秒</td></tr>
+<tr><th>マウ筋ナビの幅</th><td>横幅。0(∞)では、文字に合わせて変わる</td><td class="n">0</td></tr>
+<tr><th>表示位置(ツールチップ)</th><td>カーソルからの距離。横と縦に -100〜100</td><td class="n">横0、縦20</td></tr></tbody></table></div>
+</section>
+
+<section id="s-sens" data-parent="settings" data-title="マウス感度">
+<p>うまく反応しないときに調整します。時間の単位はミリ秒(1000 = 1秒)です。</p>
+<div class="wrap"><table><thead><tr><th>設定</th><th>意味</th><th>初期値</th><th>範囲</th></tr></thead><tbody>
+<tr><th>監視間隔</th><td>操作の状態を調べる間隔。ふだんは変えなくてよい</td><td>50</td><td class="n">1〜50</td></tr>
+<tr><th>ジェスチャー感度</th><td>1つの方向と認める移動量。小さいほど敏感</td><td>50</td><td class="n">1〜100</td></tr>
+<tr><th>タイムアウト</th><td>動かし始めるまでに待つ時間。「ホールド」までの時間も同じ</td><td>500</td><td class="n">0〜1000</td></tr>
+<tr><th>開始移動量</th><td>ジェスチャーの始まりと認める移動量。ジェスチャー感度より大きくできない</td><td>30</td><td class="n">1〜感度の値</td></tr>
+<tr><th>コーナー認識時間</th><td>画面の端に置いてから実行するまでの時間</td><td>500</td><td class="n">0〜1000</td></tr>
+<tr><th>コーナー領域 横、縦</th><td>四隅とみなす範囲</td><td>70</td><td class="n">0〜500</td></tr>
+<tr><th>クリックウェイト</th><td>キーやクリックを送るときの、押してから離すまでの間隔。アプリが反応しないときに大きくする</td><td>50</td><td class="n">0〜100</td></tr></tbody></table></div>
+<h3>くるくる &amp; フリースクロール</h3>
+<div class="wrap"><table><thead><tr><th>設定</th><th>意味</th><th>初期値</th><th>範囲</th></tr></thead><tbody>
+<tr><th>スクロール感度</th><td>1回分のスクロールに必要な移動量。小さいほど速い</td><td>30</td><td class="n">5〜200</td></tr>
+<tr><th>くるくる検出精度</th><td>大きいほど、きれいな円でないと反応しない</td><td>60</td><td class="n">1〜100</td></tr>
+<tr><th>タイムアウト</th><td>動きを止めてから、くるくるスクロールが終わるまでの時間</td><td>200</td><td class="n">20〜3000</td></tr></tbody></table></div>
+</section>
+
+<section id="s-trail" data-parent="settings" data-title="軌跡">
+<p>ジェスチャー中に、マウスが通った線を表示します。</p>
+<div class="wrap"><table><thead><tr><th>設定</th><th>内容</th><th>初期値</th></tr></thead><tbody>
+<tr><th>軌跡を描画する</th><td>線を表示する</td><td class="n">オン</td></tr>
+<tr><th>幅</th><td>線の太さ(1〜20)</td><td class="n">3</td></tr>
+<tr><th>色</th><td>線の色</td><td class="n">赤</td></tr>
+<tr><th>描画方法</th><td>ふだんは「自動」。線がうまく出ないときだけ、ほかの方法を試す</td><td class="n">自動</td></tr></tbody></table></div>
+</section>
+
+<section id="more" data-title="活用と管理"></section>
+
+<section id="admin" data-parent="more" data-title="管理者として使う">
+<p>管理者で動くアプリ(タスクマネージャーなど)の上では、このアプリも管理者で動いているときだけ、ジェスチャーを使えます。</p>
+<div class="wrap"><table><thead><tr><th>したいこと</th><th>設定</th></tr></thead><tbody>
+<tr><th>今だけ管理者で使う</th><td>通知領域のメニューの「管理者として再起動」</td></tr>
+<tr><th>いつも管理者で使う</th><td>「起動時に管理者へ切り替える」をオン(初期値)</td></tr>
+<tr><th>UACの確認を出したくない</th><td>「サインイン時に自動で開始」と「管理者として開始」をオン</td></tr>
+<tr><th>管理者で使わない</th><td>上の設定をオフにして、起動し直す</td></tr></tbody></table></div>
+<p>ジェスチャーから起動したアプリは、管理者にはなりません。</p>
+<p>管理者で動いている間は、次の点が変わります。ほかのプログラムに管理者の権限を悪用されることを防ぐためです。</p>
+<ul><li>通常の権限で動くマウスのユーティリティやマクロが作ったボタン操作では、ジェスチャーは動きません。手で行う操作は変わりません。</li><li>設定の保存とエクスポートは、通常の権限で行います。通常の権限で書き込めないフォルダには保存できず、メッセージが出ます。</li></ul>
+<p class="note">Windowsの標準ユーザー(管理者ではない利用者)では、「起動時に管理者へ切り替える」がオンでも切り替わらず、「管理者として開始」も選べません。</p>
+<div class="warn"><strong>ポータブル版で「管理者として開始」を使うとき</strong>
+<ul><li>フォルダの中のファイルがすり替えられると、確認なしで管理者権限を悪用されるおそれがあります。</li><li>外付けのドライブとネットワーク上では使えません。</li><li>フォルダを移動または削除する前に、この設定をオフにしてください。</li></ul></div>
+</section>
+
+<section id="recipes" data-parent="more" data-title="便利な設定例">
+<div class="wrap"><table><thead><tr><th>したいこと</th><th>アクション</th><th>コマンド</th></tr></thead><tbody>
+<tr><th>ウィンドウを左半分に置く</th><td>右 + ←</td><td>画面の割合で配置:「左半分」</td></tr>
+<tr><th>ウィンドウを常に手前にする</th><td>右 + ↑ →</td><td>ウィンドウ表示方法変更:「常に手前に表示(トグル)」</td></tr>
+<tr><th>画面の端で開く</th><td>コーナーマウスの左上</td><td>プログラム実行</td></tr>
+<tr><th>カーソルを元の位置に戻す</th><td>ほかのアクションの最後に追加</td><td>開始位置からカーソル移動: 横0、縦0</td></tr>
+<tr><th>2つの動作を交互に行う</th><td>好きな操作</td><td>動作A → ブレークポイント → 動作B</td></tr>
+<tr><th>右ボタンの長押し</th><td>R ボタン →「ホールド」</td><td>好きなコマンド</td></tr></tbody></table></div>
+</section>
+
+<section id="backup" data-parent="more" data-title="設定のバックアップと移行">
+<ul>
+<li><strong>バックアップ</strong>: アプリを終了し、<a href="#env">設定ファイル</a>(<code>config.xml</code>)をコピーします。</li>
+<li><strong>復元、別のパソコンへの移行</strong>: 通知領域のメニューの「設定をインポート」で、<code>config.xml</code> を選びます。</li>
+<li><strong>元の OpenMauSuji からの移行</strong>: 同じ方法で <code>config.xml</code> か <code>MauSuji.ini</code> を選びます。</li>
+</ul>
+<p class="note">設定画面を開いている間は、インポートとエクスポートを選べません。</p>
+<h3>元の OpenMauSuji v1.33 と違うところ</h3>
+<div class="wrap"><table><thead><tr><th>v1.33 の設定や動作</th><th>OpenMauSujiR</th></tr></thead><tbody>
+<tr><th>マウスメッセージを横取り</th><td>名前が<a href="#g-default">ジェスチャー成立時に元マウスメッセージをアプリへ送信しない</a>に変わった。動作は同じ</td></tr>
+<tr><th>非アクティブでもスクロール</th><td>なくなった。代わりに<a href="#g-scroll">Windowsの設定</a>を使う</td></tr>
+<tr><th>ホイール回転でアクティブ</th><td>「スクロールを監視する」がオンなら、すべてのアプリで働く</td></tr>
+<tr><th>設定ファイルの読み込みなどの脆弱性</th><td>見つかったものを修正した。内容は更新履歴を参照</td></tr>
+<tr><th>起動したときの権限</th><td>はじめから、管理者へ切り替える。<a href="#g-start">起動</a>の設定で変えられる</td></tr></tbody></table></div>
+<p>追加された機能と修正の一覧は、<code>OpenMauSuji.txt</code> の更新履歴にあります。</p>
+</section>
+
+<section id="plugin" data-parent="more" data-title="プラグイン">
+<ol><li><code>plugins</code> フォルダに、プラグインのファイルを入れます。</li><li>アプリを起動し直します。</li><li><a href="#d-command">コマンド設定</a>の<span class="ui">コマンド</span>で選びます。</li></ol>
+<p>プラグインが別のDLLを使うときは、そのDLLも <code>plugins</code> フォルダに入れます。</p>
+<p class="warn">プラグインは、このアプリと同じ権限で動きます。信頼できるものだけを入れてください。アンインストールすると、<code>plugins</code> フォルダは中身ごと消えます。</p>
+</section>
+
+<section id="uninstall" data-parent="more" data-title="更新とアンインストール">
+<div class="wrap"><table><thead><tr><th></th><th>インストーラー版</th><th>ポータブル版</th></tr></thead><tbody>
+<tr><th>更新</th><td>アプリを終了し、新しい <code>setup.exe</code> を実行</td><td>アプリを終了し、すべてのファイルを上書き</td></tr>
+<tr><th>削除の前に</th><td>「サインイン時に自動で開始」をオフ</td><td>「サインイン時に自動で開始」と「管理者として開始」をオフ</td></tr>
+<tr><th>削除</th><td>Windowsの「設定」の「アプリ」から削除</td><td>フォルダを削除</td></tr></tbody></table></div>
+<p>更新しても、設定は残ります。</p>
+</section>
+
+<section id="trouble" data-title="困ったとき">
+<p>ジェスチャーが動かないときは、<a href="#d-diag">ジェスチャー診断</a>で理由を調べられます。</p>
+<div class="wrap"><table><thead><tr><th>症状</th><th>確かめること</th></tr></thead><tbody>
+<tr><th>どのアプリでも反応しない</th><td>「マウスを監視する」がオンか</td></tr>
+<tr><th>特定のアプリだけ反応しない</th><td>そのアプリがターゲットに登録されているか。管理者で動くアプリなら、<a href="#admin">管理者として使う</a></td></tr>
+<tr><th>別の動作が実行される</th><td><a href="#match">ターゲットの順番</a>と、修飾キーの設定</td></tr>
+<tr><th>方向を間違えやすい</th><td>「4方向」にする。「ジェスチャー感度」を大きくする</td></tr>
+<tr><th>ふつうの右ドラッグがしにくい</th><td>押したまま0.5秒ほど待ってから動かす。「タイムアウト」を短くしてもよい</td></tr>
+<tr><th>ジェスチャーと一緒に右クリックメニューが出る</th><td><a href="#g-default">元マウスメッセージをアプリへ送信しない</a>がオンか</td></tr>
+<tr><th>スクロールがおかしい</th><td><a href="#g-scroll">スクロールのフックを一切しない</a>をオンにして比べる</td></tr>
+<tr><th>旧メニューの設定がオンでも、新しいメニューが出る</th><td>Shiftを押していないか。0.5秒ほどより長く押していないか。どちらも新しいメニューになる</td></tr>
+<tr><th>マウスのユーティリティで割り当てたボタンで、ジェスチャーが動かない</th><td>このアプリが管理者で動いていないか。<a href="#admin">管理者として使う</a></td></tr>
+<tr><th>起動するたびにUACの確認が出る</th><td><a href="#g-start">起動</a>の設定</td></tr>
+<tr><th>設定が消えた</th><td>終了したときに保存されます。タスクマネージャーで強制終了すると、変更は残りません</td></tr>
+<tr><th>更新で MauHook.dll を上書きできない</th><td>ほかのアプリが使用中です。名前を変えてから、新しいファイルを置く</td></tr></tbody></table></div>
+</section>
+
+<section id="d-diag" data-parent="trouble" data-title="ジェスチャー診断">
+<p>どの設定が使われているか、なぜ動かないかを表示します。設定画面の左下のボタンか、通知領域のメニューから開きます。</p>
+<ol>
+<li>調べたいアプリの上に、カーソルを置いて止めます。上の欄に、使われるターゲットとアプリの情報が出ます。</li>
+<li>そのまま、いつものジェスチャーを行います。下の欄に、結果と理由が出ます。</li>
+</ol>
+<div class="wrap"><table><thead><tr><th>表示の例</th><th>意味</th></tr></thead><tbody>
+<tr><th>〜を実行しました</th><td>登録したアクションが動いた。画面に変化がなければ、コマンドの設定を見直す</td></tr>
+<tr><th>この操作の登録がありません</th><td>意図と違う方向に読み取られたか、別のターゲットに登録している</td></tr>
+<tr><th>修飾キーの条件が違います</th><td><a href="#modifier">修飾キー</a>の設定が合っていない</td></tr>
+<tr><th>時間切れ</th><td>押してから動かすまでが長かった。<a href="#cancel">取り消しとタイムアウト</a>を参照</td></tr></tbody></table></div>
+<p class="note">記録する内容はマウスの操作だけで、ファイルには保存しません。診断中も、ジェスチャーはふだんどおり実行されます。</p>
+</section>
+
+<section id="license" data-title="ライセンスと著作権">
+<ul>
+<li>MITライセンスで公開しています。全文は、同じフォルダの <code>LICENSE.txt</code> にあります。</li>
+<li>「マウ筋」の著作権は、ピロ氏にあります。</li>
+<li>「OpenMauSuji」の改変部分の著作権は、435氏にあります。</li>
+<li>OpenMauSujiR は、元の作者とは関係のない改修版です。不具合を元の作者に問い合わせないでください。</li>
+<li>更新履歴は、同じフォルダの <code>OpenMauSuji.txt</code> にあります。</li>
+</ul>
+</section>
+</main>
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('main section')),items={},kids={},cur=null;
+  document.documentElement.classList.add('js');
+  secs.forEach(function(s){(kids[s.dataset.parent||'']=kids[s.dataset.parent||'']||[]).push(s)});
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  function trail(s){var a=[];for(s=document.getElementById(s.dataset.parent);s;s=document.getElementById(s.dataset.parent))a.unshift(s.dataset.title);return a}
+  secs.forEach(function(s){
+    var h=el('h2','',s.dataset.title),t=trail(s);s.insertBefore(h,s.firstChild);
+    if(t.length)s.insertBefore(el('p','crumb',t.join(' › ')),h);
+    if(kids[s.id]){var u=el('ul','children');kids[s.id].forEach(function(k){var l=el('li'),a=el('a','',k.dataset.title);a.href='#'+k.id;l.appendChild(a);u.appendChild(l)});s.appendChild(u)}
+  });
+  function build(p,role){
+    var u=el('ul');u.setAttribute('role',role);
+    kids[p].forEach(function(s){
+      var l=el('li'),r=el('div','row');l.setAttribute('role','treeitem');l.setAttribute('aria-selected','false');l.setAttribute('aria-label',s.dataset.title);l.tabIndex=-1;
+      r.appendChild(el('i'));r.appendChild(el('span','',s.dataset.title));l.appendChild(r);items[s.id]=l;l.dataset.id=s.id;
+      if(kids[s.id]){l.setAttribute('aria-expanded','true');l.appendChild(build(s.id,'group'))}
+      r.addEventListener('click',function(e){
+        if(e.target.tagName==='I'&&kids[s.id])toggle(l,l.getAttribute('aria-expanded')!=='true');else go(s.id);
+        l.focus()});
+      u.appendChild(l)});
+    return u}
+  function toggle(l,o){l.setAttribute('aria-expanded',o?'true':'false')}
+  function go(id){if(location.hash.slice(1)===id)show();else location.hash=id}
+  function show(){
+    var id=location.hash.slice(1);if(!items[id])id=secs[0].id;
+    if(cur){items[cur].setAttribute('aria-selected','false');items[cur].tabIndex=-1;document.getElementById(cur).classList.remove('on')}
+    cur=id;var l=items[id],s=document.getElementById(id);
+    s.classList.add('on');l.setAttribute('aria-selected','true');l.tabIndex=0;
+    for(var p=l.parentElement.closest('li');p;p=p.parentElement.closest('li'))toggle(p,true);
+    l.firstChild.scrollIntoView({block:'nearest'});document.getElementById('main').scrollTop=0;
+    document.title=s.dataset.title+' - OpenMauSujiR ヘルプ'}
+  var toc=document.getElementById('toc');toc.appendChild(build('','tree'));
+  toc.firstChild.setAttribute('aria-label','目次');
+  toc.addEventListener('keydown',function(e){
+    var l=e.target.closest('li');if(!l||e.ctrlKey||e.altKey||e.metaKey)return;
+    var v=[].slice.call(toc.querySelectorAll('li')).filter(function(x){return x.offsetParent}),i=v.indexOf(l),o=l.getAttribute('aria-expanded'),n=null;
+    switch(e.key){
+      case'ArrowDown':n=v[i+1];break;case'ArrowUp':n=v[i-1];break;case'Home':n=v[0];break;case'End':n=v[v.length-1];break;
+      case'ArrowRight':if(o==='false')toggle(l,true);else if(o)n=v[i+1];break;
+      case'ArrowLeft':if(o==='true')toggle(l,false);else n=l.parentElement.closest('li');break;
+      case'Enter':case' ':n=l;break;default:return}
+    e.preventDefault();if(n){go(n.dataset.id);n.focus()}});
+  window.addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>

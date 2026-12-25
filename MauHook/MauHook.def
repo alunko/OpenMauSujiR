@@ -21,6 +21,16 @@ EXPORTS
 	SearchScrollBar
 	SetWheelActiveFlag
 	SetKuruKuruFlag
+	SetIgnoreScrollFlag
+	SetIgnoreInjectedFlag
+	SetReplayFlag
+	SendInputAsync
+	BeginReplay
+	HasDeferredButton
+	EndReplay
+	IsMouseButtonDown
+	FocusWindow
+	GetLocalFilePath
 
 SECTIONS
 	.mshared READ WRITE SHARED
