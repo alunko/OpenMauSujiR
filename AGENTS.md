@@ -12,6 +12,7 @@
 | `MauHook/MauHook.cpp` | フックDLL |
 | `help.html` | 利用者向けのヘルプ。1ファイルで完結させる |
 | `scripts/` | ビルド、検査、テスト、画面の確認、配布物の作成 |
+| `.github/workflows/` | GitHub上の自動ビルドと、リリースの下書きの作成 |
 | `installer/` | インストーラーの定義 (Inno Setup) |
 | `tools/InnoSetup/` | Inno Setup 7 (持ち運び形式。Windowsには登録していない) |
 | `.agents/` | ルールとスキルの原本 |
@@ -111,7 +112,7 @@ pwsh -File scripts\check-source.ps1      # 文字コード、改行、古い関�
 | 設定の項目、`config.xml` の読み書き | `config.md`、`security.md` |
 | 画面、メニュー、文言 | `ui.md`、`windows11.md` |
 | 座標、DPI、モニター | `windows11.md` |
-| `installer/`、`scripts/package.ps1` | `installer.md`、`security.md` |
+| `installer/`、`scripts/package.ps1`、`scripts/get-innosetup.ps1`、`.github/workflows/` | `installer.md`、`security.md` |
 
 ## スキルと担当
 

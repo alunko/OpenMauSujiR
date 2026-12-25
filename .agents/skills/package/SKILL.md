@@ -17,9 +17,17 @@ description: ポータブルzipとインストーラーを作る。「配布物�
 
 ## Inno Setup がないとき
 
-`tools\InnoSetup` に Inno Setup 7 を置く。取得は利用者に確認する。公式の配布元は GitHub の `jrsoftware/issrc`。
-SHA256 を `winget show JRSoftware.InnoSetup.7` の値と照合し、署名が有効なことを確かめてから、次のように展開する(Windowsには登録されない)。
+取得は利用者に確認する。次のスクリプトが、公式の配布元(GitHub の `jrsoftware/issrc`)から取得し、SHA256 と署名を確かめて `tools\InnoSetup` に展開する(Windowsには登録されない)。
 
 ```powershell
-.\innosetup-7.1.1-x64.exe /PORTABLE=1 /CURRENTUSER /VERYSILENT /DIR="<プロジェクト>\tools\InnoSetup"
+pwsh -File scripts\get-innosetup.ps1
 ```
+
+## GitHubでのリリース
+
+1. 版を上げた変更を `main` に取り込んでもらう。
+2. `main` の最新のコミットにタグ `v<版>` を付けて送ってもらう。タグを付けられるのは、リポジトリの持ち主だけにする。GitHubが配布物を作り、ビルドの証明を付けて、リリースの下書きを作る。
+3. 公開の前に、下書きの3つのファイルが差し替えられていないか、証明で確かめる(GitHub CLI が必要)。
+   `gh attestation verify <ファイル> --repo alunko/OpenMauSujiR --signer-workflow alunko/OpenMauSujiR/.github/workflows/build.yml --source-ref refs/tags/v<版>`
+4. 説明の文面を利用者に見せる。公開は利用者が行う。
+5. 公開する配布物は、GitHubで作られたものを使う。手元で作ったものに差し替えると、証明が合わなくなる。
