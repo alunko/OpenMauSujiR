@@ -6,6 +6,19 @@ Windows 11 用のマウスジェスチャーソフトです。
 [OpenMauSuji](https://github.com/ukbox/OpenMauSuji) v1.33(435氏)を改修した派生版です。OpenMauSuji は、ピロ氏の「 マウ筋 」の派生版です。
 元の作者とは関係がないので、このソフトの不具合を元の作者に問い合わせないでください。
 
+## ダウンロード
+
+**[最新版をダウンロード](https://github.com/alunko/OpenMauSujiR/releases/latest)**
+
+開いたページの「Assets」から、どちらかを選びます。
+
+| 種類 | ファイル | 導入の方法 |
+|---|---|---|
+| インストーラー版 | `OpenMauSujiR-<版>-x64-setup.exe` | 実行して、画面の案内に従う |
+| ポータブル版 | `OpenMauSujiR-<版>-x64-portable.zip` | 書き込みのできるフォルダに展開し、`OpenMauSujiR.exe` を起動する |
+
+署名をしていないため、実行するときにWindowsの警告が出る場合があります。
+
 ## 対応環境
 
 Windows 11(64bit)で動きます。
@@ -14,11 +27,6 @@ Windows 11(64bit)で動きます。
 そのため、最初の設定では、起動するたびにWindowsの確認画面(UAC)が出ます。出さない設定もあります(ヘルプの[「管理者として使う」](https://alunko.github.io/OpenMauSujiR/help.html#admin))。
 
 ## 使い方
-
-| 種類 | 導入の方法 |
-|---|---|
-| インストーラー版 | `setup.exe` を実行する |
-| ポータブル版 | zipを、書き込みのできるフォルダに展開し、`OpenMauSujiR.exe` を起動する |
 
 - 操作と設定の説明: [ヘルプ](https://alunko.github.io/OpenMauSujiR/help.html)(付属の `help.html` と同じ内容)
 - 更新、アンインストール、更新履歴: [OpenMauSuji.txt](OpenMauSuji.txt)
