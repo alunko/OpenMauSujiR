@@ -96,6 +96,13 @@ Microsoft の文書で非推奨、旧機能、互換用とされているAPIを�
 
 細かい変更は、[OpenMauSuji.txt](OpenMauSuji.txt) の更新履歴にあります。
 
+## ソースコード
+
+ソースコードは、GitHubで公開しています。
+
+- OpenMauSujiR: [https://github.com/alunko/OpenMauSujiR](https://github.com/alunko/OpenMauSujiR)
+- 元の OpenMauSuji: [https://github.com/ukbox/OpenMauSuji](https://github.com/ukbox/OpenMauSuji)
+
 ## ビルド
 
 Visual Studio 2026 または 2022 で `MauSuji.sln` を開き、構成を Release、プラットフォームを x64 にしてビルドします。Build Tools だけでもビルドできます。
