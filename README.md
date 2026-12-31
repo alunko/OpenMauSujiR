@@ -100,8 +100,7 @@ Microsoft の文書で非推奨、旧機能、互換用とされているAPIを�
 
 ソースコードは、GitHubで公開しています。
 
-- OpenMauSujiR: [https://github.com/alunko/OpenMauSujiR](https://github.com/alunko/OpenMauSujiR)
-- 元の OpenMauSuji: [https://github.com/ukbox/OpenMauSuji](https://github.com/ukbox/OpenMauSuji)
+[https://github.com/alunko/OpenMauSujiR](https://github.com/alunko/OpenMauSujiR)
 
 ## ビルド
 
