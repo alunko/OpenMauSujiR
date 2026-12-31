@@ -8,7 +8,7 @@ Windows 11 用のマウスジェスチャーソフトです。
 
 ## ダウンロード
 
-**[最新版をダウンロード](https://github.com/alunko/OpenMauSujiR/releases/latest)**
+**<a href="https://github.com/alunko/OpenMauSujiR/releases/latest" target="_blank" rel="noopener">最新版をダウンロード</a>**
 
 開いたページの「Assets」から、どちらかを選びます。
 
