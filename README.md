@@ -8,7 +8,7 @@ Windows 11 用のマウスジェスチャーソフトです。
 
 ## ダウンロード
 
-**[最新版をダウンロード](https://github.com/alunko/OpenMauSujiR/releases/latest)**
+**<a href="https://github.com/alunko/OpenMauSujiR/releases/latest" target="_blank" rel="noopener">最新版をダウンロード</a>**
 
 開いたページの「Assets」から、どちらかを選びます。
 
@@ -95,6 +95,12 @@ Microsoft の文書で非推奨、旧機能、互換用とされているAPIを�
 | アイコン、メニューなど | `LoadIcon`、`InsertMenu`、`IsHungAppWindow` など | `LoadImage`、`InsertMenuItem`、`SendMessageTimeout` など |
 
 細かい変更は、[OpenMauSuji.txt](OpenMauSuji.txt) の更新履歴にあります。
+
+## ソースコード
+
+ソースコードは、GitHubで公開しています。
+
+[https://github.com/alunko/OpenMauSujiR](https://github.com/alunko/OpenMauSujiR)
 
 ## ビルド
 
