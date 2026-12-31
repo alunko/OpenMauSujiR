@@ -12,10 +12,10 @@ Windows 11 用のマウスジェスチャーソフトです。
 
 開いたページの「Assets」から、どちらかを選びます。
 
-| 種類 | ファイル | 導入の方法 |
+| 種類 | ファイル | 説明 |
 |---|---|---|
-| インストーラー版 | `OpenMauSujiR-<版>-x64-setup.exe` | 実行して、画面の案内に従う |
-| ポータブル版 | `OpenMauSujiR-<版>-x64-portable.zip` | 書き込みのできるフォルダに展開し、`OpenMauSujiR.exe` を起動する |
+| インストーラー版 | `OpenMauSujiR-<版>-x64-setup.exe` | 通常はこちらを使用 |
+| ポータブル版 | `OpenMauSujiR-<版>-x64-portable.zip` | 非インストーラー版。zipファイルを展開し、`OpenMauSujiR.exe` を起動して使用 |
 
 署名をしていないため、実行するときにWindowsの警告が出る場合があります。
 
