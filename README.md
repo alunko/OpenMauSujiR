@@ -3,7 +3,7 @@
 Windows 11 用のマウスジェスチャーソフトです。
 右ボタンを押しながらマウスを左に動かすと「戻る」、のように、マウスの動きに操作を割り当てられます。
 
-[OpenMauSuji](https://github.com/ukbox/OpenMauSuji) v1.33(435氏)を改修した派生版です。OpenMauSuji は、ピロ氏の「 マウ筋 」の派生版です。
+[OpenMauSuji](https://github.com/ukbox/OpenMauSuji) v1.33(435氏)を改修した派生版(後継版)です。OpenMauSuji は、ピロ氏の「 マウ筋 」の派生版です。
 元の作者とは関係がないので、このソフトの不具合を元の作者に問い合わせないでください。
 
 ## ダウンロード
@@ -21,7 +21,7 @@ Windows 11 用のマウスジェスチャーソフトです。
 
 ## 対応環境
 
-Windows 11(64bit)で動きます。
+Windows 11(64bit)以降で動きます。
 
 管理者権限で動いているアプリ(タスクマネージャーなど)にも対応しました。
 そのため、最初の設定では、起動するたびにWindowsの確認画面(UAC)が出ます。出さない設定もあります(ヘルプの[「管理者として使う」](https://alunko.github.io/OpenMauSujiR/help.html#admin))。
